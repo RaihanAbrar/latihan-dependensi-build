@@ -2,7 +2,6 @@ const express = require('express');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const x = ;
 
 app.get('/', (req, res) => {
   res.json({ status: 'ok', message: 'Latihan dependensi dan build', nodeVersion: process.version });
