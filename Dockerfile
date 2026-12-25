@@ -1,12 +1,12 @@
 # ---- Stage 1: build ----
-FROM node:20.11.1-alpine AS build
+FROM node:26.15.1-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY index.js ./
 
 # ---- Stage 2: runtime ----
-FROM node:20.11.1-alpine
+FROM node:26.15.1-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/node_modules ./node_modules
